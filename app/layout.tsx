@@ -21,8 +21,8 @@ export default function RootLayout({
             <div className="flex justify-between items-center py-4">
               {/* Logo/Brand */}
               <div className="flex items-center space-x-2">
-                <div className="w-14 h-11 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg ">
-                  <span className="text-white font-bold text-xl">NGO</span>
+                <div className="w-25 h-11 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg ">
+                  <span className="p-2 text-white font-bold text-xl">WASTE</span>
                 </div>
                 <h2 className="text-xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
                   Management System
@@ -35,7 +35,6 @@ export default function RootLayout({
                 <NavLink href="/donor">Donor</NavLink>
                 <NavLink href="/request">Request</NavLink>
                 <NavLink href="/login">Login</NavLink>
-                <NavLink href="/dashboard">Dashboard</NavLink>
               </nav>
 
               {/* Mobile Menu Button */}
@@ -82,8 +81,8 @@ export default function RootLayout({
                 <h3 className="text-lg font-semibold text-green-400">Contact</h3>
                 <ul className="space-y-2 text-sm text-gray-400">
                   <li>📧 support@ngo-system.org</li>
-                  <li>📞 +1 (555) 123-4567</li>
-                  <li>📍 123 Green Street, Eco City</li>
+                  <li>📞 07613465</li>
+                  <li>📍 Muthor trinco</li>
                 </ul>
               </div>
 

@@ -38,19 +38,19 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">10,000+</div>
+              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">100+</div>
               <div className="text-gray-600">People Helped</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">50+</div>
+              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">10+</div>
               <div className="text-gray-600">Partner NGOs</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">100+</div>
+              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">10+</div>
               <div className="text-gray-600">Cities Covered</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">25,000+</div>
+              <div className="text-3xl lg:text-4xl font-bold text-green-600 mb-2">250+</div>
               <div className="text-gray-600">Items Donated</div>
             </div>
           </div>
@@ -138,21 +138,21 @@ export default function HomePage() {
               <p className="text-gray-600 mb-4">
                 "This platform made it so easy to donate our old clothes. The process was smooth and transparent."
               </p>
-              <div className="font-semibold text-gray-800">— Sarah Johnson</div>
+              <div className="font-semibold text-gray-800"> Sara</div>
               <div className="text-sm text-gray-500">Donor</div>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-md">
               <p className="text-gray-600 mb-4">
                 "As an NGO partner, we've been able to reach more people and distribute resources efficiently."
               </p>
-              <div className="font-semibold text-gray-800">— Michael Chen</div>
+              <div className="font-semibold text-gray-800">Kumar</div>
               <div className="text-sm text-gray-500">NGO Coordinator</div>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-md">
               <p className="text-gray-600 mb-4">
                 "Received timely help when we needed it most. Grateful for this initiative."
               </p>
-              <div className="font-semibold text-gray-800">— Maria Garcia</div>
+              <div className="font-semibold text-gray-800">Namal</div>
               <div className="text-sm text-gray-500">Beneficiary</div>
             </div>
           </div>

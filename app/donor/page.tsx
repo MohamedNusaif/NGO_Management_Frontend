@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, User, Package, Hash, AlignLeft, Heart, Send } from "lucide-react";
+import api from "../services/api";
+import {
+  Phone,
+  User,
+  Package,
+  Hash,
+  AlignLeft,
+  Heart,
+  Send,
+} from "lucide-react";
 
 export default function DonorPage() {
   const [formData, setFormData] = useState({
@@ -26,21 +35,39 @@ export default function DonorPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    console.log(formData);
-    setIsSubmitting(false);
-    
-    // Reset form
-    setFormData({
-      name: "",
-      phone: "",
-      item: "",
-      quantity: "",
-      description: "",
-    });
+
+    try {
+      const payload = {
+        donor_name: formData.name,
+        phone: formData.phone,
+        item_name: formData.item,
+        quantity: Number(formData.quantity),
+        description: formData.description,
+      };
+
+      const response = await api.post("/donations", payload);
+
+      console.log("Donation Success:", response.data);
+
+      // reset form
+      setFormData({
+        name: "",
+        phone: "",
+        item: "",
+        quantity: "",
+        description: "",
+      });
+
+      alert("Donation submitted successfully!");
+    } catch (error: any) {
+      console.error(
+        "Donation failed:",
+        error?.response?.data || error.message
+      );
+      alert("Failed to submit donation. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -49,6 +76,7 @@ export default function DonorPage() {
         onSubmit={handleSubmit}
         className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-2xl w-full max-w-2xl border border-white/20"
       >
+        {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-600 to-emerald-600 rounded-full mb-4 shadow-lg">
             <Heart className="w-8 h-8 text-white" />
@@ -56,12 +84,14 @@ export default function DonorPage() {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-green-700 to-emerald-700 bg-clip-text text-transparent">
             Make a Donation
           </h1>
-          <p className="text-gray-600 mt-2">Your generosity brings hope to those in need</p>
+          <p className="text-gray-600 mt-2">
+            Your generosity brings hope to those in need
+          </p>
         </div>
 
         <div className="space-y-5">
-          {/* Name Field */}
-          <div className="group">
+          {/* Name */}
+          <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               <User className="inline w-4 h-4 mr-1" />
               Full Name
@@ -70,15 +100,15 @@ export default function DonorPage() {
               type="text"
               name="name"
               value={formData.name}
-              placeholder="Enter your full name"
-              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 transition-all outline-none"
               onChange={handleChange}
+              placeholder="Enter your full name"
               required
+              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none"
             />
           </div>
 
-          {/* Phone Field */}
-          <div className="group">
+          {/* Phone */}
+          <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               <Phone className="inline w-4 h-4 mr-1" />
               Phone Number
@@ -87,15 +117,15 @@ export default function DonorPage() {
               type="tel"
               name="phone"
               value={formData.phone}
-              placeholder="Enter your phone number"
-              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 transition-all outline-none"
               onChange={handleChange}
+              placeholder="Enter your phone number"
               required
+              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none"
             />
           </div>
 
-          {/* Item Name Field */}
-          <div className="group">
+          {/* Item */}
+          <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               <Package className="inline w-4 h-4 mr-1" />
               Item Name
@@ -104,15 +134,15 @@ export default function DonorPage() {
               type="text"
               name="item"
               value={formData.item}
-              placeholder="What are you donating?"
-              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 transition-all outline-none"
               onChange={handleChange}
+              placeholder="What are you donating?"
               required
+              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none"
             />
           </div>
 
-          {/* Quantity Field */}
-          <div className="group">
+          {/* Quantity */}
+          <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               <Hash className="inline w-4 h-4 mr-1" />
               Quantity
@@ -121,16 +151,16 @@ export default function DonorPage() {
               type="number"
               name="quantity"
               value={formData.quantity}
-              placeholder="Enter quantity"
-              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 transition-all outline-none"
               onChange={handleChange}
-              required
+              placeholder="Enter quantity"
               min="1"
+              required
+              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none"
             />
           </div>
 
-          {/* Description Field */}
-          <div className="group">
+          {/* Description */}
+          <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               <AlignLeft className="inline w-4 h-4 mr-1" />
               Description
@@ -138,37 +168,37 @@ export default function DonorPage() {
             <textarea
               name="description"
               value={formData.description}
-              placeholder="Provide details about your donation (condition, specifications, etc.)"
-              rows={4}
-              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 transition-all outline-none resize-none"
               onChange={handleChange}
+              rows={4}
+              placeholder="Provide details about your donation"
               required
+              className="w-full border-2 border-gray-200 p-3 rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none resize-none"
             />
           </div>
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="relative w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 shadow-lg"
+            className="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-green-700 hover:to-emerald-700 transition-all disabled:opacity-50 flex justify-center items-center gap-2"
           >
             {isSubmitting ? (
-              <div className="flex items-center justify-center">
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+              <>
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 Submitting...
-              </div>
+              </>
             ) : (
-              <div className="flex items-center justify-center gap-2">
+              <>
                 <Send className="w-5 h-5" />
                 Submit Donation
-              </div>
+              </>
             )}
           </button>
         </div>
 
-        {/* Footer Note */}
+        {/* Footer */}
         <p className="text-center text-xs text-gray-500 mt-6">
-          Thank you for your kindness. Every donation makes a difference! 🙏
+          Thank you for your kindness. Every donation makes a difference 🙏
         </p>
       </form>
     </div>
